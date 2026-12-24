@@ -1,0 +1,1116 @@
+
+/* ==========================================
+   NAVIDAD MÁGICA
+   Dionel Alfaro 125 Oficial
+   ========================================== */
+
+:root {
+    --verde-noche: #071b18;
+    --verde-profundo: #0b2b21;
+    --verde-arbol: #17613c;
+    --dorado: #f4d58b;
+    --dorado-claro: #ffedbd;
+    --rojo: #a52a36;
+    --crema: #fff8e9;
+    --texto-suave: #cbd9ce;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--verde-noche);
+    color: var(--crema);
+    overflow-x: hidden;
+}
+
+button,
+a {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--dorado);
+    font-size: 1rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.encabezado nav {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.encabezado nav a {
+    color: #e2e9df;
+    font-size: 0.75rem;
+    transition: color 0.3s;
+}
+
+.encabezado nav a:hover {
+    color: var(--dorado);
+}
+
+.boton-musica {
+    background: #ffffff0d;
+    color: var(--dorado);
+    border: 1px solid #f4d58b66;
+    border-radius: 30px;
+    padding: 11px 15px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+/* BOTONES */
+
+.boton {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 23px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.boton:hover {
+    transform: translateY(-3px);
+}
+
+.boton-dorado {
+    color: #173426;
+    background: linear-gradient(
+        135deg,
+        var(--dorado-claro),
+        #d6a94e
+    );
+    box-shadow: 0 8px 28px #d8b05b25;
+}
+
+.boton-transparente {
+    color: white;
+    background: #ffffff0c;
+    border: 1px solid #ffffff55;
+}
+
+/* PORTADA */
+
+.portada {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 140px 8% 100px;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 75% 45%,
+            #20553d,
+            #0c3025 36%,
+            #071b18 75%
+        );
+}
+
+.portada::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.25;
+
+    background-image:
+        radial-gradient(#fff 1px, transparent 1.5px);
+
+    background-size: 65px 65px;
+}
+
+.portada-contenido {
+    position: relative;
+    z-index: 4;
+    max-width: 650px;
+}
+
+.etiqueta {
+    color: #d9bd78;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    line-height: 1.9;
+}
+
+.portada h1 {
+    font-size: clamp(3rem, 6.5vw, 6rem);
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+    margin: 22px 0;
+}
+
+.portada h1 span {
+    color: var(--dorado);
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.texto-portada {
+    max-width: 510px;
+    color: var(--texto-suave);
+    line-height: 1.95;
+    font-size: 0.94rem;
+}
+
+.botones-portada {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.firma-portada {
+    margin-top: 30px;
+    color: #b9c9bc;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.7rem;
+}
+
+.firma-portada strong {
+    display: block;
+    margin-top: 6px;
+    color: var(--dorado);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+}
+
+/* ÁRBOL NAVIDEÑO */
+
+.arbol-contenedor {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    right: 8%;
+    width: 390px;
+    height: 530px;
+    transform: translateY(-43%);
+    filter: drop-shadow(0 20px 35px #0004);
+}
+
+.estrella-arbol {
+    position: absolute;
+    top: 10px;
+    left: 166px;
+    z-index: 4;
+    color: var(--dorado);
+    font-size: 55px;
+    text-shadow: 0 0 25px #ffe7a0;
+    animation: brillar 1.8s infinite alternate;
+}
+
+.copa {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+}
+
+.copa-1 {
+    top: 70px;
+    border-left-width: 85px;
+    border-right-width: 85px;
+    border-bottom: 150px solid #28794d;
+}
+
+.copa-2 {
+    top: 155px;
+    border-left-width: 125px;
+    border-right-width: 125px;
+    border-bottom: 185px solid #1d633f;
+}
+
+.copa-3 {
+    top: 255px;
+    border-left-width: 165px;
+    border-right-width: 165px;
+    border-bottom: 190px solid #12472e;
+}
+
+.tronco {
+    position: absolute;
+    top: 440px;
+    left: 177px;
+    width: 36px;
+    height: 55px;
+    background: #74452b;
+}
+
+.bola {
+    position: absolute;
+    z-index: 5;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #e94d4d;
+    box-shadow: 0 0 14px #ffcf7b70;
+}
+
+.bola-1 {
+    top: 170px;
+    left: 185px;
+}
+
+.bola-2 {
+    top: 235px;
+    left: 115px;
+    background: var(--dorado);
+}
+
+.bola-3 {
+    top: 280px;
+    left: 238px;
+}
+
+.bola-4 {
+    top: 335px;
+    left: 145px;
+    background: var(--dorado);
+}
+
+.bola-5 {
+    top: 365px;
+    left: 265px;
+}
+
+.bola-6 {
+    top: 405px;
+    left: 95px;
+    background: var(--dorado);
+}
+
+.bola-7 {
+    top: 225px;
+    left: 275px;
+    background: #e5e6e0;
+}
+
+.regalos-arbol {
+    position: absolute;
+    top: 470px;
+    left: 65px;
+    font-size: 2.5rem;
+}
+
+.bajar {
+    position: absolute;
+    bottom: 25px;
+    left: 8%;
+    color: #b9c9bc;
+    font-size: 0.63rem;
+    letter-spacing: 0.17em;
+}
+
+.bajar span {
+    color: var(--dorado);
+    margin-left: 8px;
+}
+
+/* SECCIONES GENERALES */
+
+.seccion {
+    padding: 95px 7%;
+    text-align: center;
+}
+
+.seccion h2 {
+    margin: 15px 0 24px;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+}
+
+.seccion h2 span {
+    display: block;
+    color: var(--dorado);
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.25em;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.introduccion {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #c2d2c6;
+    font-size: 0.9rem;
+    line-height: 2;
+}
+
+/* MENSAJE LARGO */
+
+.mensaje-seccion {
+    background: linear-gradient(145deg, #fff9ec, #f0e4c8);
+    color: #17372b;
+}
+
+.mensaje-seccion .etiqueta,
+.seccion-cristiana .etiqueta {
+    color: #9c7434;
+}
+
+.mensaje-seccion h2 span {
+    color: #9c7434;
+}
+
+.tarjeta-mensaje {
+    position: relative;
+    max-width: 900px;
+    margin: 35px auto 0;
+    padding: clamp(28px, 6vw, 65px);
+    text-align: left;
+    background: #fffdf7;
+    border: 1px solid #d8bd7d;
+    box-shadow: 0 18px 60px #3d321515;
+}
+
+.adorno-mensaje {
+    text-align: center;
+    color: #b98d45;
+    font-size: 2.2rem;
+    margin-bottom: 18px;
+}
+
+.tarjeta-mensaje h3 {
+    color: #942b36;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    text-align: center;
+    margin: 18px 0;
+}
+
+.tarjeta-mensaje p {
+    color: #485a4c;
+    font-size: 0.91rem;
+    line-height: 2.05;
+    margin: 19px 0;
+}
+
+.tarjeta-mensaje .felicitacion-final {
+    font-size: 1.35rem;
+    margin-top: 35px;
+}
+
+.tarjeta-mensaje .cita {
+    text-align: center;
+    color: #96713b;
+    font-style: italic;
+}
+
+.firma-final {
+    text-align: center;
+    margin-top: 30px;
+    color: #59685b;
+    line-height: 2;
+}
+
+.firma-final strong {
+    color: #942b36;
+}
+
+/* SECCIÓN CRISTIANA */
+
+.seccion-cristiana {
+    color: #17372b;
+    background: linear-gradient(145deg, #f8f1df, #ecdfbd);
+}
+
+.seccion-cristiana h2 span {
+    color: #9c7434;
+}
+
+.contenido-cristiano {
+    max-width: 1050px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 55px;
+    text-align: left;
+}
+
+.escena-nacimiento {
+    position: relative;
+    height: 330px;
+    overflow: hidden;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 50% 30%, #426b56, #102b23 75%);
+    box-shadow: 0 18px 40px #17372b20;
+}
+
+.estrella-cielo {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffe8a0;
+    font-size: 3rem;
+    text-shadow: 0 0 25px #ffe8a0;
+    animation: brillar 2s infinite alternate;
+}
+
+.luna {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    color: var(--dorado);
+    font-size: 2.5rem;
+}
+
+.techo-pesebre {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-bottom: 100px solid #70492e;
+}
+
+.pesebre {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 135px;
+    background: #8b613b;
+    clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+}
+
+.halo {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55px;
+    height: 55px;
+    border: 3px solid #f7d98c;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #f7d98c70;
+}
+
+.figura {
+    position: absolute;
+    bottom: 10px;
+    color: #e1c99c;
+    font-size: 5rem;
+}
+
+.figura-maria {
+    left: 25px;
+    transform: rotate(-12deg);
+}
+
+.figura-jose {
+    right: 25px;
+    transform: rotate(12deg);
+}
+
+.manjedora {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff0b4;
+    font-size: 2.5rem;
+}
+
+.suelo-pesebre {
+    position: absolute;
+    bottom: -45px;
+    left: -10%;
+    width: 120%;
+    height: 80px;
+    border-radius: 50%;
+    background: #0b201a;
+}
+
+.texto-cristiano h3 {
+    margin-bottom: 20px;
+    color: #8f2935;
+    font-size: 1.35rem;
+    line-height: 1.5;
+}
+
+.texto-cristiano p {
+    margin: 15px 0;
+    color: #4d5d50;
+    font-size: 0.88rem;
+    line-height: 2;
+}
+
+.texto-cristiano blockquote {
+    margin: 25px 0 10px;
+    padding-left: 18px;
+    border-left: 3px solid #bd9145;
+    color: #8f2935;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.9rem;
+    line-height: 1.5;
+}
+
+.referencia-biblica {
+    color: #8e7446;
+    font-size: 0.8rem;
+}
+
+.texto-cristiano .deseo-cristiano {
+    color: #8f2935;
+    font-weight: 700;
+}
+
+/* REGALOS */
+
+.regalos-seccion {
+    background: linear-gradient(180deg, #0b2820, #081b17);
+}
+
+.rejilla-regalos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1050px;
+    margin: 45px auto 30px;
+}
+
+.regalo {
+    min-height: 190px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: var(--crema);
+    background: #ffffff08;
+    border: 1px solid #d8bd7d55;
+    border-radius: 20px;
+    transition: transform 0.25s, background 0.25s;
+}
+
+.regalo:hover {
+    transform: translateY(-8px) rotate(-2deg);
+    background: #ffffff15;
+}
+
+.emoji-regalo {
+    font-size: 3.7rem;
+    filter: drop-shadow(0 8px 12px #0005);
+}
+
+.regalo > span:nth-child(2) {
+    font-weight: 800;
+    font-size: 0.82rem;
+}
+
+.regalo small {
+    color: #bdcbbf;
+    font-size: 0.69rem;
+    line-height: 1.6;
+}
+
+.mensaje-sorpresa {
+    color: var(--dorado);
+    line-height: 1.8;
+    font-weight: 600;
+}
+
+/* JUEGOS */
+
+.juegos-seccion {
+    background:
+        radial-gradient(ellipse at center, #174634, #081c17 75%);
+}
+
+.tarjeta-juego {
+    max-width: 700px;
+    margin: 40px auto 0;
+    padding: 45px 30px;
+    border: 1px solid #e9ce8b55;
+    border-radius: 28px;
+    background: #ffffff08;
+    box-shadow: 0 22px 65px #0002;
+}
+
+.icono-juego {
+    margin-bottom: 18px;
+    font-size: 3.8rem;
+}
+
+.etiqueta-juego {
+    color: var(--dorado);
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+}
+
+.tarjeta-juego h3 {
+    margin: 17px 0;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.tarjeta-juego > p:not(.etiqueta-juego):not(.contador-juego) {
+    max-width: 500px;
+    margin: 0 auto 28px;
+    color: #c8d8cc;
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+.contador-juego {
+    margin-top: 22px;
+    color: #91aa9a;
+    font-size: 0.72rem;
+}
+
+/* DESPEDIDA */
+
+.despedida-seccion {
+    color: #17372b;
+    background: linear-gradient(145deg, #fff9ec, #f0e4c8);
+}
+
+.despedida-seccion .etiqueta {
+    color: #9c7434;
+}
+
+.despedida-seccion h2 span {
+    color: #9c7434;
+}
+
+.estrella-despedida {
+    margin-bottom: 15px;
+    color: #b78c42;
+    font-size: 2.6rem;
+}
+
+.texto-despedida {
+    max-width: 750px;
+    margin: 18px auto;
+    color: #526255;
+    font-size: 0.9rem;
+    line-height: 2;
+}
+
+.despedida-seccion > .boton {
+    margin-top: 20px;
+}
+
+#estadoCompartir {
+    min-height: 25px;
+    margin-top: 18px;
+    color: #8f2935;
+    font-size: 0.82rem;
+}
+
+.despedida-firma {
+    margin-top: 25px;
+    color: #8f2935;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    line-height: 1.6;
+}
+
+.despedida-firma strong {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+}
+
+/* PIE DE PÁGINA */
+
+.pie {
+    padding: 45px 20px;
+    text-align: center;
+    background: #061511;
+    color: #b4c7ba;
+}
+
+.simbolo-pie {
+    color: var(--dorado);
+    font-size: 1.8rem;
+}
+
+.pie h3 {
+    margin: 12px 0;
+    color: var(--dorado);
+}
+
+.pie p {
+    margin: 12px auto;
+    font-size: 0.8rem;
+    line-height: 1.8;
+}
+
+.pie small {
+    font-size: 0.72rem;
+}
+
+.pie .autor-pie {
+    color: #f4d58b;
+    font-weight: 700;
+}
+
+.derechos {
+    margin-top: 25px !important;
+    color: #7f9989;
+}
+
+/* NIEVE */
+
+#nieve {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.copo {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: 0.75;
+    text-shadow: 0 0 8px #fff8;
+    animation: caer linear infinite;
+}
+
+/* VENTANA DE REGALO */
+
+.ventana {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #020d0bd9;
+    backdrop-filter: blur(8px);
+}
+
+.ventana[hidden] {
+    display: none;
+}
+
+.contenido-ventana {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    padding: 40px 30px;
+    border: 1px solid #e4c77f;
+    border-radius: 24px;
+    text-align: center;
+    color: #17372b;
+    background: #fff8e9;
+    animation: aparecer 0.35s ease-out;
+}
+
+.cerrar-ventana {
+    position: absolute;
+    top: 10px;
+    right: 17px;
+    border: none;
+    background: transparent;
+    color: #17372b;
+    font-size: 2rem;
+}
+
+.emoji-ventana {
+    margin-bottom: 12px;
+    font-size: 3.2rem;
+}
+
+.contenido-ventana h2 {
+    margin-bottom: 15px;
+    color: #942b36;
+    font-size: 1.8rem;
+}
+
+.contenido-ventana p {
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+/* CONFETI */
+
+.confeti {
+    position: fixed;
+    z-index: 60;
+    top: -20px;
+    width: 9px;
+    height: 14px;
+    pointer-events: none;
+    animation: confetiCaer 2.7s ease-in forwards;
+}
+
+/* ANIMACIONES */
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) translateX(35px) rotate(360deg);
+    }
+}
+
+@keyframes brillar {
+    from {
+        opacity: 0.65;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        transform: scale(0.82);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes confetiCaer {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ADAPTACIÓN A CELULARES Y TABLETS */
+
+@media (max-width: 1050px) {
+    .encabezado nav {
+        gap: 12px;
+    }
+
+    .encabezado nav a {
+        font-size: 0.68rem;
+    }
+
+    .arbol-contenedor {
+        right: 1%;
+        transform: translateY(-43%) scale(0.8);
+        transform-origin: center right;
+    }
+
+    .portada-contenido {
+        max-width: 56%;
+    }
+}
+
+@media (max-width: 800px) {
+    .encabezado {
+        padding: 18px 5%;
+    }
+
+    .encabezado nav {
+        display: none;
+    }
+
+    .portada {
+        min-height: 950px;
+        padding: 130px 6% 430px;
+        align-items: flex-start;
+    }
+
+    .portada-contenido {
+        max-width: 100%;
+    }
+
+    .portada h1 {
+        font-size: clamp(3rem, 10vw, 4.5rem);
+    }
+
+    .arbol-contenedor {
+        top: auto;
+        bottom: 35px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%) scale(0.68);
+        transform-origin: bottom center;
+    }
+
+    .bajar {
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
+
+    .contenido-cristiano {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .escena-nacimiento {
+        width: 100%;
+        max-width: 430px;
+        margin: auto;
+    }
+
+    .texto-cristiano {
+        text-align: center;
+    }
+
+    .texto-cristiano blockquote {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .rejilla-regalos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 0.85rem;
+    }
+
+    .boton-musica {
+        padding: 10px 12px;
+        font-size: 0.68rem;
+    }
+
+    .portada {
+        min-height: 960px;
+        padding-top: 120px;
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .portada h1 {
+        font-size: 3.1rem;
+    }
+
+    .texto-portada {
+        font-size: 0.85rem;
+    }
+
+    .botones-portada {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .boton {
+        width: 100%;
+        padding: 15px 14px;
+    }
+
+    .arbol-contenedor {
+        bottom: 35px;
+        transform: translateX(-50%) scale(0.59);
+    }
+
+    .seccion {
+        padding: 70px 6%;
+    }
+
+    .tarjeta-mensaje {
+        padding: 25px 20px;
+    }
+
+    .tarjeta-mensaje p {
+        font-size: 0.85rem;
+    }
+
+    .rejilla-regalos {
+        gap: 12px;
+    }
+
+    .regalo {
+        min-height: 165px;
+        padding: 18px 10px;
+    }
+
+    .emoji-regalo {
+        font-size: 3rem;
+    }
+
+    .regalo > span:nth-child(2) {
+        font-size: 0.72rem;
+    }
+
+    .regalo small {
+        font-size: 0.63rem;
+    }
+
+    .tarjeta-juego {
+        padding: 35px 20px;
+    }
+
+    .despedida-firma {
+        font-size: 1.7rem;
+    }
+}
+
+/* Respeta la preferencia del usuario por menos movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
